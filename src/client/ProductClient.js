@@ -2,7 +2,7 @@ import axios from "axios";
 
 const ProductClient = {
   axiosInstance: axios.create({
-    baseURL: "http://localhost:3000/api/products",
+    baseURL: `${process.env.REACT_APP_API_BASE_URL}/products`,
     headers: { "Content-Type": "application/json" }
   }),
 
