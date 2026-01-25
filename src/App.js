@@ -8,9 +8,20 @@ import ProductDetail from "./page/ProductDetail";
 import Login from "./page/Login";
 import Register from "./page/Register";
 import "./styles.css";
+import { useEffect } from "react";
+import LogRocket from "logrocket";
+
 
 function AppContent() {
   const { isAuthenticated, user, logout } = useAuth();
+
+  useEffect(() => {
+    if (isAuthenticated && user) {
+      LogRocket.identify(user.email, {
+        email: user.email,
+      });
+    }
+  }, [isAuthenticated, user]);
 
   return (
     <BrowserRouter>
@@ -38,7 +49,7 @@ function AppContent() {
 
       <Routes>
         <Route path="/" element={<Home />} />
-        
+
         {isAuthenticated ? (
           <>
             <Route path="/products" element={<ProductList />} />
